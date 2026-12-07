@@ -6,103 +6,90 @@
 <meta name="theme-color" content="#202832">
 <title>LYUBI 2 — Gestão das 24 horas</title>
 <style>
-:root{color-scheme:light;--bg:#eef1f4;--panel:#fff;--ink:#202832;--muted:#687482;--line:#e2e7ec;--accent:#b89455;--soft:#f5f1e9;--shadow:0 12px 34px #18253512}
+:root{color-scheme:light;--bg:#eef1f4;--panel:#fff;--ink:#202832;--muted:#687482;--line:#e2e7ec;--accent:#b89455;--soft:#f5f1e9;--green:#328568;--red:#b75c55;--shadow:0 12px 34px #18253512}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#151a20;--panel:#202832;--ink:#edf1f5;--muted:#a4afbb;--line:#35414d;--soft:#302d27;--shadow:0 12px 34px #0004}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-header{max-width:1100px;margin:auto;padding:26px 22px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{font-size:21px;font-weight:800;letter-spacing:.16em}.brand span{color:var(--accent)}.sub{color:var(--muted);font-size:12px;letter-spacing:.04em}
-main{max-width:1100px;margin:auto;padding:12px 22px 50px}.hero{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px;text-align:center;box-shadow:var(--shadow)}
-.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.clock{font-variant-numeric:tabular-nums;font-size:clamp(48px,10vw,82px);font-weight:750;letter-spacing:-.055em;line-height:1.15;margin:10px 0 3px}
-.date{color:var(--muted);font-size:14px}.live{display:inline-flex;align-items:center;gap:7px;color:#328568;font-size:12px;font-weight:700;margin-top:14px}.dot{width:7px;height:7px;border-radius:50%;background:#39a47e}
-.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
-h2{font-size:16px;margin:0 0 14px}.muted{color:var(--muted)}label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 7px}
-input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:inherit;outline:none}input:focus{border-color:var(--accent)}
-button{border:0;border-radius:11px;padding:12px 16px;background:var(--ink);color:var(--panel);font:inherit;font-weight:700;cursor:pointer}button:hover{opacity:.88}.gold{background:var(--accent);color:#17191c}.secondary{background:var(--soft);color:var(--ink);border:1px solid var(--line)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.quick button{font-size:12px;padding:8px 11px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:var(--bg);padding:13px;border-radius:12px}.stat strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}.stat small{color:var(--muted);font-size:11px}
-.current{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px;background:var(--soft);border-radius:12px;margin-top:14px}.current strong{display:block}.pill{font-size:11px;color:#328568;font-weight:800}
-.records{margin-top:16px}.record{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.record:last-child{border:0}.record strong{display:block}.record small{color:var(--muted)}.empty{color:var(--muted);font-size:13px;padding:12px 0}
-.note{font-size:12px;color:var(--muted);margin-top:12px}
-.modal{position:fixed;inset:0;background:#10182099;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.show{display:flex}.dialog{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;max-width:420px;width:100%;box-shadow:var(--shadow)}.dialog p{color:var(--muted)}
-footer{max-width:1100px;margin:auto;padding:0 22px 28px;color:var(--muted);font-size:11px;text-align:center}
-@media(max-width:720px){header{padding:20px 16px 8px}main{padding:10px 14px 34px}.grid{grid-template-columns:1fr}.hero{padding:24px 14px}.panel{padding:18px}.stats{gap:7px}.stat{padding:10px 8px}.stat strong{font-size:19px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}
+header{max-width:1120px;margin:auto;padding:24px 22px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:21px;font-weight:850;letter-spacing:.16em}.brand span{color:var(--accent)}.sub{color:var(--muted);font-size:12px;letter-spacing:.04em}
+main{max-width:1120px;margin:auto;padding:12px 22px 48px}.hero{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:25px;text-align:center;box-shadow:var(--shadow)}.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:800}.clock{font-variant-numeric:tabular-nums;font-size:clamp(48px,10vw,82px);font-weight:760;letter-spacing:-.055em;line-height:1.15;margin:9px 0 3px}.date{color:var(--muted);font-size:14px}.live{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:11px;font-weight:800;margin-top:12px}.dot{width:7px;height:7px;border-radius:50%;background:#39a47e}
+.grid{display:grid;grid-template-columns:1.12fr .88fr;gap:15px;margin-top:15px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}h2{font-size:16px;margin:0 0 13px}h3{font-size:13px;margin:0 0 10px}.muted{color:var(--muted)}label{display:block;font-size:11px;font-weight:800;color:var(--muted);margin:0 0 6px;letter-spacing:.04em}
+input,select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);outline:none}input:focus,select:focus{border-color:var(--accent)}
+button{border:0;border-radius:11px;padding:11px 15px;background:var(--ink);color:var(--panel);font-weight:750;cursor:pointer}button:hover{opacity:.88}button:disabled{opacity:.4;cursor:not-allowed}.gold{background:var(--accent);color:#17191c}.secondary{background:var(--soft);color:var(--ink);border:1px solid var(--line)}.danger{background:#f8e9e7;color:#8e3932}.actions,.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.quick button{font-size:12px;padding:8px 11px}.current{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px;background:var(--soft);border-radius:12px;margin-top:14px}.current strong{display:block}.pill{font-size:10px;color:var(--green);font-weight:850;text-align:right}.note{font-size:11px;color:var(--muted);margin:11px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--bg);padding:12px 9px;border-radius:12px;min-width:0}.stat strong{display:block;font-size:clamp(17px,3vw,23px);font-variant-numeric:tabular-nums}.stat small{color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.04em}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 12px}.tab{background:transparent;color:var(--muted);border:1px solid var(--line);padding:9px 13px;font-size:12px}.tab.active{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.view{display:none}.view.active{display:block}.datebar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.datebar strong{font-size:14px}.datebar button{padding:8px 11px}.datebar input{max-width:155px;padding:8px}
+.summaryline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:7px 0 12px}
+.timeline{display:flex;flex-direction:column;gap:7px}.segment{display:grid;grid-template-columns:92px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px}.segment.pending{border-style:dashed;background:var(--soft)}.segment strong{font-size:13px}.segment small{display:block;color:var(--muted);font-size:10px}.duration{font-size:12px;font-weight:800;white-space:nowrap}.segment button{padding:7px 9px;font-size:10px}.tag{font-size:9px;font-weight:850;text-transform:uppercase;color:var(--muted)}
+.empty{color:var(--muted);font-size:13px;padding:15px 0}.bar{height:9px;border-radius:99px;background:var(--bg);overflow:hidden;margin:10px 0}.bar>span{display:block;height:100%;background:var(--accent);width:0}.weekrow{display:grid;grid-template-columns:85px 1fr 65px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.weekrow:last-child{border:0}.weekbar{height:7px;background:var(--bg);border-radius:9px;overflow:hidden}.weekbar span{display:block;height:100%;background:var(--accent)}
+.modal{position:fixed;inset:0;background:#10182099;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.show{display:flex}.dialog{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:440px;width:100%;box-shadow:var(--shadow)}.dialog p{color:var(--muted);font-size:13px}.field{margin:12px 0}
+footer{max-width:1120px;margin:auto;padding:0 22px 25px;color:var(--muted);font-size:10px;text-align:center}
+@media(max-width:720px){header{padding:18px 15px 8px}main{padding:10px 13px 30px}.grid{grid-template-columns:1fr}.hero{padding:22px 13px}.panel{padding:16px}.segment{grid-template-columns:72px 1fr;gap:8px}.segment .duration{grid-column:2}.segment button{grid-column:1/-1;width:100%}.datebar{flex-wrap:wrap}.stats{gap:6px}}
 </style>
 </head>
 <body>
-<header><div><div class="brand">LYUBI<span> 2</span></div><div class="sub">GESTÃO INTELIGENTE DAS 24 HORAS</div></div><div class="sub" id="todayLabel"></div></header>
+<header><div><div class="brand">LYUBI<span> 2</span></div><div class="sub">GESTÃO INTELIGENTE DAS 24 HORAS</div></div><div class="sub" id="headerDate"></div></header>
 <main>
-<section class="hero">
-<div class="eyebrow">Seu tempo em movimento</div>
-<div class="clock" id="clock">00:00:00</div>
-<div class="date" id="dateLine">O dia está acontecendo agora.</div>
-<div class="live"><span class="dot"></span> RELÓGIO CENTRAL ATIVO</div>
-</section>
+<section class="hero"><div class="eyebrow">Seu tempo em movimento</div><div class="clock" id="clock">00:00:00</div><div class="date" id="dateLine"></div><div class="live"><span class="dot"></span> RELÓGIO CENTRAL ATIVO · 24 HORAS</div></section>
 <div class="grid">
-<section class="panel">
-<h2>O que você está fazendo?</h2>
-<label for="activity">DESCREVA SUA ATIVIDADE</label>
-<input id="activity" maxlength="90" placeholder="Ex.: estudo, trabalho, tempo com a família..." autocomplete="off">
-<div class="actions"><button class="gold" id="startBtn">Iniciar atividade</button><button class="secondary" id="clearBtn">Encerrar / deixar pendente</button></div>
-<div class="quick">
-<button class="secondary" data-quick="Descanso">Descanso</button><button class="secondary" data-quick="Família">Família</button><button class="secondary" data-quick="Estudo">Estudo</button><button class="secondary" data-quick="Atividade espiritual">Atividade espiritual</button>
-</div>
+<section class="panel"><h2>O que você está fazendo?</h2><label for="activity">DESCREVA SUA ATIVIDADE</label><input id="activity" maxlength="100" placeholder="Ex.: estudo, trabalho, tempo com a família..." autocomplete="off">
+<div class="actions"><button class="gold" id="startBtn">Iniciar atividade</button><button class="secondary" id="clearBtn">Encerrar atividade</button></div>
+<div class="quick"><button class="secondary" data-name="Sono" data-type="rest">Sono</button><button class="secondary" data-name="Descanso" data-type="rest">Descanso</button><button class="secondary" data-name="Família" data-type="family">Família</button><button class="secondary" data-name="Estudo" data-type="activity">Estudo</button><button class="secondary" data-name="Atividade espiritual" data-type="activity">Atividade espiritual</button><button class="secondary" data-name="Deslocamento" data-type="activity">Deslocamento</button></div>
 <div class="current"><div><small class="muted">ATIVIDADE ATUAL</small><strong id="currentName">Nenhuma atividade declarada</strong></div><span class="pill" id="currentElapsed">AGUARDANDO</span></div>
-<p class="note">O relógio central nunca para. Ao iniciar outra atividade, o LYUBI 2 fecha o intervalo anterior e começa o novo.</p>
-</section>
-<section class="panel">
-<h2>Resumo de hoje</h2>
-<div class="stats">
-<div class="stat"><strong id="classified">0h</strong><small>CLASSIFICADO</small></div>
-<div class="stat"><strong id="pending">24h</strong><small>SEM CLASSIFICAÇÃO</small></div>
-<div class="stat"><strong id="lost">0m</strong><small>CONFIRMADO PERDIDO</small></div>
+<p class="note">Ao iniciar outra atividade, o intervalo anterior é encerrado automaticamente. O relógio continua mesmo quando você fecha a página.</p></section>
+<section class="panel"><h2>Resumo do dia selecionado</h2><div class="stats"><div class="stat"><strong id="classified">0h</strong><small>CLASSIFICADO</small></div><div class="stat"><strong id="pending">0h</strong><small>PENDENTE</small></div><div class="stat"><strong id="lost">0m</strong><small>PERDIDO CONFIRMADO</small></div></div><div class="bar"><span id="coverage"></span></div><div class="summaryline"><span id="coverageText">0% do período classificado</span><span id="restText">Descanso: 0h</span></div><p class="note">Tempo sem registro fica pendente. Só será considerado perdido quando você confirmar.</p></section>
 </div>
-<p class="note">Tempo sem registro fica pendente, não é considerado perdido automaticamente. Descanso e família também contam como tempo bem utilizado.</p>
-</section>
-</div>
-<section class="panel records">
-<h2>Registros de hoje</h2>
-<div id="records"><div class="empty">Seus registros aparecerão aqui conforme você usa o aplicativo.</div></div>
-</section>
+<nav class="tabs"><button class="tab active" data-view="day">Dia e pendências</button><button class="tab" data-view="week">Relatório semanal</button><button class="tab" data-view="guide">Como funciona</button></nav>
+<section class="panel view active" id="view-day"><div class="datebar"><button class="secondary" id="prevDay">‹ Anterior</button><strong id="selectedDateLabel">Hoje</strong><div style="display:flex;gap:6px;align-items:center"><input type="date" id="datePicker"><button class="secondary" id="nextDay">Próximo ›</button></div></div><div class="summaryline"><span id="dayTotal">Intervalo acompanhado: 0h</span><span id="dayPending">Pendências: 0</span></div><h3>Linha do tempo</h3><div class="timeline" id="timeline"><div class="empty">Seus intervalos aparecerão aqui.</div></div></section>
+<section class="panel view" id="view-week"><h2>Últimos 7 dias</h2><p class="note" style="margin:0 0 12px">Visão resumida do tempo classificado, pendente e confirmado como perdido.</p><div id="weekly"></div></section>
+<section class="panel view" id="view-guide"><h2>O princípio do LYUBI 2</h2><p>O objetivo é acompanhar o dia inteiro, não apenas contar tarefas.</p><div class="timeline"><div class="segment"><div class="tag">Atividade</div><div><strong>Tempo classificado</strong><small>Trabalho, estudo, pregação, tarefas, deslocamento e outras atividades</small></div></div><div class="segment"><div class="tag">Pessoal</div><div><strong>Tempo legítimo</strong><small>Sono, descanso, refeições e convivência com a família</small></div></div><div class="segment pending"><div class="tag">Pendente</div><div><strong>Tempo ainda não explicado</strong><small>Você pode classificar depois. Não é considerado desperdício.</small></div></div><div class="segment"><div class="tag">Confirmado</div><div><strong>Tempo perdido</strong><small>Só entra nessa categoria quando você escolher explicitamente essa opção.</small></div></div></div><p class="note">Os dados são salvos neste navegador/dispositivo. Nesta versão, ainda não há sincronização automática entre aparelhos nem cópia em nuvem.</p></section>
 </main>
-<footer>LYUBI 2 · Nenhum minuto passa despercebido.</footer>
-<div class="modal" id="idleModal"><div class="dialog"><div class="eyebrow">Acompanhamento de foco</div><h2>O que você está fazendo agora?</h2><p>Há 5 minutos sem uma atividade declarada. Esse período ficará pendente até você classificá-lo.</p><div class="actions"><button class="gold" id="idleClassify">Registrar atividade</button><button class="secondary" id="idleRest">Estou descansando</button><button class="secondary" id="idleLater">Depois</button></div></div></div>
+<footer>LYUBI 2 · Seu tempo merece consciência, não culpa.</footer>
+<div class="modal" id="classModal"><div class="dialog"><div class="eyebrow">Revisão de tempo pendente</div><h2 id="modalTitle">Classificar período</h2><p id="modalRange"></p><div class="field"><label for="classType">COMO VOCÊ DESEJA CLASSIFICAR?</label><select id="classType"><option value="activity">Atividade</option><option value="rest">Descanso / sono / refeição</option><option value="family">Tempo com a família</option><option value="lost">Tempo perdido (confirmar)</option></select></div><div class="field" id="nameField"><label for="className">DESCRIÇÃO</label><input id="className" maxlength="100" placeholder="Ex.: preparação de discurso"></div><div class="actions"><button class="gold" id="saveClass">Salvar classificação</button><button class="secondary" id="cancelClass">Cancelar</button></div></div></div>
+<div class="modal" id="idleModal"><div class="dialog"><div class="eyebrow">Acompanhamento de foco</div><h2>O que você está fazendo agora?</h2><p>Já faz alguns minutos sem uma atividade declarada. O período ficará pendente até você classificá-lo.</p><div class="actions"><button class="gold" id="idleRegister">Registrar atividade</button><button class="secondary" id="idleRest">Estou descansando</button><button class="secondary" id="idleLater">Depois</button></div></div></div>
 <script>
-(()=>{
-const $=id=>document.getElementById(id), today=()=>new Date().toLocaleDateString('en-CA');
-const key='lyubi2-data-v1';
-let data=JSON.parse(localStorage.getItem(key)||'{}');
-if(data.day!==today())data={day:today(),entries:[],active:null,idlePrompted:false};
-data.entries=data.entries||[];
-let lastPrompt=0;
-const save=()=>localStorage.setItem(key,JSON.stringify(data));
-const now=()=>Date.now();
-const fmt=s=>{s=Math.max(0,Math.floor(s));let h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;return h+'h '+String(m).padStart(2,'0')+'m'};
-const time=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
-function closeActive(at=now()){if(!data.active)return;let a=data.active;if(at>a.start)data.entries.push({name:a.name,start:a.start,end:at,type:a.type||'activity'});data.active=null;save()}
-function start(name,type='activity'){name=name.trim();if(!name)return;$('activity').value='';closeActive();data.active={name,start:now(),type};data.idlePrompted=false;save();render()}
-function render(){
-let d=new Date();$('clock').textContent=d.toLocaleTimeString('pt-BR');$('todayLabel').textContent=d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'});$('dateLine').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-$('currentName').textContent=data.active?data.active.name:'Nenhuma atividade declarada';$('currentElapsed').textContent=data.active?'EM ANDAMENTO · '+fmt((now()-data.active.start)/1000):'AGUARDANDO';
-let entries=[...data.entries];if(data.active)entries.push({...data.active,end:now()});
-let classified=entries.reduce((n,e)=>n+Math.max(0,e.end-e.start),0)/1000;let elapsed=(now()-new Date(today()+'T00:00:00').getTime())/1000;let pending=Math.max(0,elapsed-classified);
-$('classified').textContent=fmt(classified);$('pending').textContent=fmt(pending);let lost=entries.filter(e=>e.type==='lost').reduce((n,e)=>n+(e.end-e.start),0)/1000;$('lost').textContent=fmt(lost);
-let html=entries.sort((a,b)=>b.start-a.start).map(e=>'<div class="record"><div><strong>'+escapeHtml(e.name)+'</strong><small>'+time(e.start)+' – '+time(e.end)+(e.type==='rest'?' · Descanso':e.type==='lost'?' · Confirmado perdido':'')+'</small></div><strong>'+fmt((e.end-e.start)/1000)+'</strong></div>').join('');
-$('records').innerHTML=html||'<div class="empty">Nenhum registro ainda. Comece informando o que está fazendo.</div>';
+(()=> {
+const $=id=>document.getElementById(id), STORAGE='lyubi2-data-v2';
+const iso=d=>{let x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const startOf=day=>new Date(day+'T00:00:00').getTime(), endOf=day=>startOf(day)+86400000;
+const today=()=>iso(new Date()), now=()=>Date.now();
+let store;try{store=JSON.parse(localStorage.getItem(STORAGE)||'null')}catch(e){store=null}
+if(!store||!Array.isArray(store.entries))store={entries:[],active:null,lastPrompt:0};
+let selected=today(), pendingChoice=null;
+const save=()=>localStorage.setItem(STORAGE,JSON.stringify(store));
+const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=ms=>{let n=Math.max(0,Math.floor(ms/1000)),h=Math.floor(n/3600),m=Math.floor(n%3600/60);return h? h+'h '+String(m).padStart(2,'0')+'m':m+'m'};
+const clockTime=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+const dateLong=day=>new Date(startOf(day)+12*3600000).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function closeActive(at=now()){if(!store.active)return;const a=store.active;if(at>a.start)store.entries.push({id:uid(),name:a.name,type:a.type||'activity',start:a.start,end:at});store.active=null;save()}
+function begin(name,type='activity'){name=(name||'').trim();if(!name){$('activity').focus();return}closeActive();store.active={name,type,start:now()};store.lastPrompt=now();save();$('activity').value='';render()}
+function dayBounds(day){return {start:startOf(day),end:day===today()?now():endOf(day)}}
+function daySegments(day){const b=dayBounds(day),items=store.entries.filter(e=>e.end>b.start&&e.start<b.end).map(e=>({...e,start:Math.max(e.start,b.start),end:Math.min(e.end,b.end)}));if(store.active&&store.active.start<b.end){const a=store.active;items.push({...a,end:Math.min(now(),b.end),start:Math.max(a.start,b.start),active:true})}items.sort((a,b)=>a.start-b.start);let result=[],cursor=b.start;for(const e of items){if(e.end<=e.start)continue;if(e.start>cursor)result.push({pending:true,start:cursor,end:e.start});if(e.end>cursor){result.push({...e,start:Math.max(cursor,e.start)});cursor=Math.max(cursor,e.end)}}if(cursor<b.end)result.push({pending:true,start:cursor,end:b.end});return result.filter(x=>x.end>x.start)}
+function stats(day){const seg=daySegments(day);let classified=0,pending=0,lost=0,rest=0;seg.forEach(s=>{let n=s.end-s.start;if(s.pending)pending+=n;else{classified+=n;if(s.type==='lost')lost+=n;if(s.type==='rest')rest+=n}});return{seg,classified,pending,lost,rest,total:classified+pending}}
+function renderHeader(){let d=new Date();$('clock').textContent=d.toLocaleTimeString('pt-BR');$('headerDate').textContent=d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'});$('dateLine').textContent=dateLong(today());$('currentName').textContent=store.active?store.active.name:'Nenhuma atividade declarada';$('currentElapsed').textContent=store.active?'EM ANDAMENTO · '+fmt(now()-store.active.start):'AGUARDANDO'}
+function renderDay(){const s=stats(selected),isToday=selected===today();$('datePicker').value=selected;$('selectedDateLabel').textContent=isToday?'Hoje · '+dateLong(selected):dateLong(selected);$('nextDay').disabled=selected>=today();$('classified').textContent=fmt(s.classified);$('pending').textContent=fmt(s.pending);$('lost').textContent=fmt(s.lost);$('coverage').style.width=(s.total?100*s.classified/s.total:0)+'%';$('coverageText').textContent=(s.total?Math.round(100*s.classified/s.total):0)+'% do período classificado';$('restText').textContent='Descanso: '+fmt(s.rest);$('dayTotal').textContent='Intervalo acompanhado: '+fmt(s.total);$('dayPending').textContent='Pendências: '+s.seg.filter(x=>x.pending).length;
+let html=s.seg.map(x=>{let duration=fmt(x.end-x.start),range=clockTime(x.start)+' – '+clockTime(x.end);if(x.pending)return '<div class="segment pending"><div><span class="tag">Pendente</span><small>'+range+'</small></div><div><strong>Período sem classificação</strong><small>Não foi marcado como tempo perdido</small></div><span class="duration">'+duration+'</span><button class="gold" data-classify="'+x.start+'" data-end="'+x.end+'">Classificar</button></div>';let label=x.type==='lost'?'Confirmado perdido':x.type==='rest'?'Descanso / sono':x.type==='family'?'Família':'Atividade';return '<div class="segment"><div><span class="tag">'+label+'</span><small>'+range+'</small></div><div><strong>'+escapeHTML(x.name)+'</strong><small>'+(x.active?'Em andamento':'Registrado')+'</small></div><span class="duration">'+duration+'</span></div>'}).join('');$('timeline').innerHTML=html||'<div class="empty">Nenhum intervalo para mostrar.</div>';
+$('timeline').querySelectorAll('[data-classify]').forEach(b=>b.onclick=()=>openClass(Number(b.dataset.classify),Number(b.dataset.end)));
 }
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('startBtn').onclick=()=>start($('activity').value);$('activity').addEventListener('keydown',e=>{if(e.key==='Enter')start($('activity').value)});
+function renderWeek(){let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);days.push(iso(d))}let data=days.map(day=>({day,...stats(day)}));let max=Math.max(1,...data.map(x=>x.classified));$('weekly').innerHTML=data.map(x=>'<div class="weekrow"><div>'+new Date(startOf(x.day)+12*3600000).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit'})+'</div><div><div class="weekbar"><span style="width:'+(x.classified/max*100)+'%"></span></div><small class="muted">'+fmt(x.classified)+' classificado · '+fmt(x.pending)+' pendente</small></div><strong>'+fmt(x.lost)+' perdido</strong></div>').join('')}
+function render(){renderHeader();renderDay();renderWeek()}
+function openClass(start,end){pendingChoice={start,end};$('modalTitle').textContent='Classificar período pendente';$('modalRange').textContent=clockTime(start)+' até '+clockTime(end)+' · '+fmt(end-start);$('classType').value='activity';$('className').value='';$('classModal').classList.add('show');$('nameField').style.display='block';$('className').placeholder='Ex.: preparação de discurso';}
+$('classType').onchange=()=>{let t=$('classType').value;$('nameField').style.display=t==='lost'?'none':'block';if(t==='rest')$('className').value='Descanso';if(t==='family')$('className').value='Tempo com a família';if(t==='lost')$('className').value='Tempo perdido confirmado'};
+$('saveClass').onclick=()=>{if(!pendingChoice)return;let type=$('classType').value,name=type==='lost'?'Tempo perdido confirmado':$('className').value.trim();if(!name){$('className').focus();return}store.entries.push({id:uid(),name,type,start:pendingChoice.start,end:pendingChoice.end});store.entries.sort((a,b)=>a.start-b.start);save();$('classModal').classList.remove('show');pendingChoice=null;render()};
+$('cancelClass').onclick=()=>{$('classModal').classList.remove('show');pendingChoice=null};
+$('startBtn').onclick=()=>begin($('activity').value);$('activity').addEventListener('keydown',e=>{if(e.key==='Enter')begin($('activity').value)});
 $('clearBtn').onclick=()=>{closeActive();render()};
-document.querySelectorAll('[data-quick]').forEach(b=>b.onclick=()=>start(b.dataset.quick,b.dataset.quick==='Descanso'?'rest':'activity'));
-$('idleClassify').onclick=()=>{$('idleModal').classList.remove('show');$('activity').focus()};
-$('idleRest').onclick=()=>{$('idleModal').classList.remove('show');start('Descanso','rest')};
-$('idleLater').onclick=()=>{$('idleModal').classList.remove('show');lastPrompt=now()};
-setInterval(()=>{
-if(data.day!==today()){closeActive();data={day:today(),entries:[],active:null,idlePrompted:false};save()}
-render();
-if(!data.active&&now()-lastPrompt>300000&&now()-new Date(today()+'T00:00:00').getTime()>300000&&!data.idlePrompted){$('idleModal').classList.add('show');data.idlePrompted=true;lastPrompt=now();save()}
-},1000);
-render();
+document.querySelectorAll('[data-name]').forEach(b=>b.onclick=()=>begin(b.dataset.name,b.dataset.type));
+$('prevDay').onclick=()=>{let d=new Date(startOf(selected));d.setDate(d.getDate()-1);selected=iso(d);render()};
+$('nextDay').onclick=()=>{let d=new Date(startOf(selected));d.setDate(d.getDate()+1);if(iso(d)<=today())selected=iso(d);render()};
+$('datePicker').onchange=e=>{if(e.target.value&&e.target.value<=today()){selected=e.target.value;render()}};
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+b.dataset.view))});
+$('idleRegister').onclick=()=>{$('idleModal').classList.remove('show');$('activity').focus()};
+$('idleRest').onclick=()=>{$('idleModal').classList.remove('show');begin('Descanso','rest')};
+$('idleLater').onclick=()=>{$('idleModal').classList.remove('show');store.lastPrompt=now();save()};
+function migrateOld(){let old;try{old=JSON.parse(localStorage.getItem('lyubi2-data-v1')||'null')}catch(e){old=null}if(!old||(!old.entries?.length&&!old.active))return;let hasOld=store.entries.some(e=>e.migratedFromV1);if(hasOld)return;(old.entries||[]).forEach(e=>{if(e.start&&e.end&&e.end>e.start)store.entries.push({id:uid(),name:e.name||'Atividade',type:e.type==='rest'?'rest':'activity',start:e.start,end:e.end,migratedFromV1:true})});if(old.active&&old.active.start&&old.active.start<now()&&!store.active)store.active={...old.active};store.entries.sort((a,b)=>a.start-b.start);save()}
+migrateOld();render();
+setInterval(()=>{render();if(!store.active&&now()-(store.lastPrompt||startOf(today()))>300000&&now()-startOf(today())>300000){$('idleModal').classList.add('show');store.lastPrompt=now();save()}},1000);
 })();
 </script>
-</body></html>
+</body>
+</html>

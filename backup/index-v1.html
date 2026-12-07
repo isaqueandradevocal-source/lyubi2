@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#202832">
+<title>LYUBI 2 — Gestão das 24 horas</title>
+<style>
+:root{color-scheme:light;--bg:#eef1f4;--panel:#fff;--ink:#202832;--muted:#687482;--line:#e2e7ec;--accent:#b89455;--soft:#f5f1e9;--shadow:0 12px 34px #18253512}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#151a20;--panel:#202832;--ink:#edf1f5;--muted:#a4afbb;--line:#35414d;--soft:#302d27;--shadow:0 12px 34px #0004}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{max-width:1100px;margin:auto;padding:26px 22px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:21px;font-weight:800;letter-spacing:.16em}.brand span{color:var(--accent)}.sub{color:var(--muted);font-size:12px;letter-spacing:.04em}
+main{max-width:1100px;margin:auto;padding:12px 22px 50px}.hero{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px;text-align:center;box-shadow:var(--shadow)}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.clock{font-variant-numeric:tabular-nums;font-size:clamp(48px,10vw,82px);font-weight:750;letter-spacing:-.055em;line-height:1.15;margin:10px 0 3px}
+.date{color:var(--muted);font-size:14px}.live{display:inline-flex;align-items:center;gap:7px;color:#328568;font-size:12px;font-weight:700;margin-top:14px}.dot{width:7px;height:7px;border-radius:50%;background:#39a47e}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+h2{font-size:16px;margin:0 0 14px}.muted{color:var(--muted)}label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 7px}
+input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:inherit;outline:none}input:focus{border-color:var(--accent)}
+button{border:0;border-radius:11px;padding:12px 16px;background:var(--ink);color:var(--panel);font:inherit;font-weight:700;cursor:pointer}button:hover{opacity:.88}.gold{background:var(--accent);color:#17191c}.secondary{background:var(--soft);color:var(--ink);border:1px solid var(--line)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.quick button{font-size:12px;padding:8px 11px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:var(--bg);padding:13px;border-radius:12px}.stat strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}.stat small{color:var(--muted);font-size:11px}
+.current{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px;background:var(--soft);border-radius:12px;margin-top:14px}.current strong{display:block}.pill{font-size:11px;color:#328568;font-weight:800}
+.records{margin-top:16px}.record{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.record:last-child{border:0}.record strong{display:block}.record small{color:var(--muted)}.empty{color:var(--muted);font-size:13px;padding:12px 0}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
+.modal{position:fixed;inset:0;background:#10182099;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.show{display:flex}.dialog{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;max-width:420px;width:100%;box-shadow:var(--shadow)}.dialog p{color:var(--muted)}
+footer{max-width:1100px;margin:auto;padding:0 22px 28px;color:var(--muted);font-size:11px;text-align:center}
+@media(max-width:720px){header{padding:20px 16px 8px}main{padding:10px 14px 34px}.grid{grid-template-columns:1fr}.hero{padding:24px 14px}.panel{padding:18px}.stats{gap:7px}.stat{padding:10px 8px}.stat strong{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">LYUBI<span> 2</span></div><div class="sub">GESTÃO INTELIGENTE DAS 24 HORAS</div></div><div class="sub" id="todayLabel"></div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">Seu tempo em movimento</div>
+<div class="clock" id="clock">00:00:00</div>
+<div class="date" id="dateLine">O dia está acontecendo agora.</div>
+<div class="live"><span class="dot"></span> RELÓGIO CENTRAL ATIVO</div>
+</section>
+<div class="grid">
+<section class="panel">
+<h2>O que você está fazendo?</h2>
+<label for="activity">DESCREVA SUA ATIVIDADE</label>
+<input id="activity" maxlength="90" placeholder="Ex.: estudo, trabalho, tempo com a família..." autocomplete="off">
+<div class="actions"><button class="gold" id="startBtn">Iniciar atividade</button><button class="secondary" id="clearBtn">Encerrar / deixar pendente</button></div>
+<div class="quick">
+<button class="secondary" data-quick="Descanso">Descanso</button><button class="secondary" data-quick="Família">Família</button><button class="secondary" data-quick="Estudo">Estudo</button><button class="secondary" data-quick="Atividade espiritual">Atividade espiritual</button>
+</div>
+<div class="current"><div><small class="muted">ATIVIDADE ATUAL</small><strong id="currentName">Nenhuma atividade declarada</strong></div><span class="pill" id="currentElapsed">AGUARDANDO</span></div>
+<p class="note">O relógio central nunca para. Ao iniciar outra atividade, o LYUBI 2 fecha o intervalo anterior e começa o novo.</p>
+</section>
+<section class="panel">
+<h2>Resumo de hoje</h2>
+<div class="stats">
+<div class="stat"><strong id="classified">0h</strong><small>CLASSIFICADO</small></div>
+<div class="stat"><strong id="pending">24h</strong><small>SEM CLASSIFICAÇÃO</small></div>
+<div class="stat"><strong id="lost">0m</strong><small>CONFIRMADO PERDIDO</small></div>
+</div>
+<p class="note">Tempo sem registro fica pendente, não é considerado perdido automaticamente. Descanso e família também contam como tempo bem utilizado.</p>
+</section>
+</div>
+<section class="panel records">
+<h2>Registros de hoje</h2>
+<div id="records"><div class="empty">Seus registros aparecerão aqui conforme você usa o aplicativo.</div></div>
+</section>
+</main>
+<footer>LYUBI 2 · Nenhum minuto passa despercebido.</footer>
+<div class="modal" id="idleModal"><div class="dialog"><div class="eyebrow">Acompanhamento de foco</div><h2>O que você está fazendo agora?</h2><p>Há 5 minutos sem uma atividade declarada. Esse período ficará pendente até você classificá-lo.</p><div class="actions"><button class="gold" id="idleClassify">Registrar atividade</button><button class="secondary" id="idleRest">Estou descansando</button><button class="secondary" id="idleLater">Depois</button></div></div></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), today=()=>new Date().toLocaleDateString('en-CA');
+const key='lyubi2-data-v1';
+let data=JSON.parse(localStorage.getItem(key)||'{}');
+if(data.day!==today())data={day:today(),entries:[],active:null,idlePrompted:false};
+data.entries=data.entries||[];
+let lastPrompt=0;
+const save=()=>localStorage.setItem(key,JSON.stringify(data));
+const now=()=>Date.now();
+const fmt=s=>{s=Math.max(0,Math.floor(s));let h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;return h+'h '+String(m).padStart(2,'0')+'m'};
+const time=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+function closeActive(at=now()){if(!data.active)return;let a=data.active;if(at>a.start)data.entries.push({name:a.name,start:a.start,end:at,type:a.type||'activity'});data.active=null;save()}
+function start(name,type='activity'){name=name.trim();if(!name)return;$('activity').value='';closeActive();data.active={name,start:now(),type};data.idlePrompted=false;save();render()}
+function render(){
+let d=new Date();$('clock').textContent=d.toLocaleTimeString('pt-BR');$('todayLabel').textContent=d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'});$('dateLine').textContent=d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+$('currentName').textContent=data.active?data.active.name:'Nenhuma atividade declarada';$('currentElapsed').textContent=data.active?'EM ANDAMENTO · '+fmt((now()-data.active.start)/1000):'AGUARDANDO';
+let entries=[...data.entries];if(data.active)entries.push({...data.active,end:now()});
+let classified=entries.reduce((n,e)=>n+Math.max(0,e.end-e.start),0)/1000;let elapsed=(now()-new Date(today()+'T00:00:00').getTime())/1000;let pending=Math.max(0,elapsed-classified);
+$('classified').textContent=fmt(classified);$('pending').textContent=fmt(pending);let lost=entries.filter(e=>e.type==='lost').reduce((n,e)=>n+(e.end-e.start),0)/1000;$('lost').textContent=fmt(lost);
+let html=entries.sort((a,b)=>b.start-a.start).map(e=>'<div class="record"><div><strong>'+escapeHtml(e.name)+'</strong><small>'+time(e.start)+' – '+time(e.end)+(e.type==='rest'?' · Descanso':e.type==='lost'?' · Confirmado perdido':'')+'</small></div><strong>'+fmt((e.end-e.start)/1000)+'</strong></div>').join('');
+$('records').innerHTML=html||'<div class="empty">Nenhum registro ainda. Comece informando o que está fazendo.</div>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('startBtn').onclick=()=>start($('activity').value);$('activity').addEventListener('keydown',e=>{if(e.key==='Enter')start($('activity').value)});
+$('clearBtn').onclick=()=>{closeActive();render()};
+document.querySelectorAll('[data-quick]').forEach(b=>b.onclick=()=>start(b.dataset.quick,b.dataset.quick==='Descanso'?'rest':'activity'));
+$('idleClassify').onclick=()=>{$('idleModal').classList.remove('show');$('activity').focus()};
+$('idleRest').onclick=()=>{$('idleModal').classList.remove('show');start('Descanso','rest')};
+$('idleLater').onclick=()=>{$('idleModal').classList.remove('show');lastPrompt=now()};
+setInterval(()=>{
+if(data.day!==today()){closeActive();data={day:today(),entries:[],active:null,idlePrompted:false};save()}
+render();
+if(!data.active&&now()-lastPrompt>300000&&now()-new Date(today()+'T00:00:00').getTime()>300000&&!data.idlePrompted){$('idleModal').classList.add('show');data.idlePrompted=true;lastPrompt=now();save()}
+},1000);
+render();
+})();
+</script>
+</body></html>

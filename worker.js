@@ -5,7 +5,7 @@ export default {async fetch(request,env){
  const origin=request.headers.get("Origin");
  if(origin&&origin!==APP_ORIGIN)return new Response("Origem não autorizada.",{status:403});
  if(request.method==="OPTIONS")return new Response(null,{status:204,headers:corsHeaders});
- if(request.method==="GET")return json({status:"online",app:"LYUBI 2",assistant:"Gemini"});
+ if(request.method==="GET")return json({status:"online",app:"LYUBI 2",assistant:"Gemini",deployment:"LYUBI2-Gemini-v1"});
  if(request.method!=="POST")return json({error:"Método não permitido."},405);
  if(!env.GEMINI_API_KEY)return json({error:"Chave da IA não configurada no Worker."},500);
  try{

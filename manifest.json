@@ -1,0 +1,21 @@
+{
+  "id": "/lyubi2/",
+  "name": "LYUBI 2",
+  "short_name": "LYUBI 2",
+  "description": "Seu assistente pessoal para planejar e executar o dia.",
+  "lang": "pt-BR",
+  "start_url": "/lyubi2/",
+  "scope": "/lyubi2/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f2f3",
+  "theme_color": "#424448",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

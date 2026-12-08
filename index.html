@@ -26,7 +26,7 @@ nav{position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1p
 </main><nav><button class="active" data-tab="execute">☑ &nbsp; Executar</button><button data-tab="history">◷ &nbsp; Histórico</button></nav>
 <script>
 (function(){
-var $=function(id){return document.getElementById(id)},API='https://lyubi2-ai.isaqueandradevocal-source.workers.dev',KEY='lyubi2-execution-v1';
+var $=function(id){return document.getElementById(id)},API='https://wild-snow-d95c.isaqueandrade-vocal.workers.dev',KEY='lyubi2-execution-v1';
 var day=function(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)};
 var uid=function(){return Math.random().toString(36).slice(2)+Date.now().toString(36)};
 var safe=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#424448"><title>LYUBI 2</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#424448"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>LYUBI 2</title>
 <style>
 :root{color-scheme:light;--bg:#f1f2f3;--panel:#fff;--ink:#303238;--muted:#777b83;--line:#e5e6e8;--accent:#b89455;--soft:#f5f2eb;--green:#328568}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#17191d;--panel:#23262c;--ink:#f0f1f3;--muted:#a5a8ae;--line:#393d45;--soft:#302e29}}
@@ -11,7 +11,7 @@ header,main{max-width:740px;margin:auto}header{padding:22px 18px 10px;display:fl
 nav{position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);display:flex;justify-content:center;gap:10px;padding:9px 10px calc(9px + env(safe-area-inset-bottom))}nav button{background:transparent;color:var(--muted);min-width:130px}nav button.active{background:var(--soft);color:var(--ink)}.empty{color:var(--muted);font-size:13px;padding:12px 0}
 @media(max-width:500px){main{padding:8px 11px 95px}.panel{padding:15px}.task{grid-template-columns:25px 1fr}.task-actions{grid-column:2;justify-content:flex-start}.timerbox{align-items:center;flex-direction:row;padding:18px 14px;min-height:140px}.timerbox button{width:auto;min-width:92px;padding:12px 10px}.timer{font-size:clamp(38px,11vw,52px)}.composer{grid-template-columns:1fr 48px}}
 </style></head><body>
-<header><div class="brand">LYUBI<span> 2</span></div><div class="muted" id="date"></div></header>
+<header><div class="brand">LYUBI<span> 2</span></div><div style="display:flex;align-items:center;gap:10px"><div class="muted" id="date"></div><button id="installApp" class="secondary" hidden style="font-size:11px;padding:8px 10px">Instalar app</button></div></header>
 <main>
 <section class="view active" id="execute">
 <div id="planningPanel" class="panel"><div class="eyebrow">Seu assistente pessoal</div><h1>O que você tem programado para hoje?</h1><div class="muted">Converse naturalmente. A IA organiza seu tempo e prepara sua lista.</div>
@@ -67,5 +67,7 @@ $('pause').onclick=function(){if(!data.active)return;if(data.active.startedAt){d
 window.addEventListener('pageshow',function(){renderTimer()});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)renderTimer()});
 setInterval(renderTimer,250);render();
+ var installPrompt=null,installButton=$('installApp');window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();installPrompt=e;installButton.hidden=false});installButton.onclick=async function(){if(!installPrompt){alert('Para instalar, abra o menu do navegador e escolha “Instalar LYUBI 2” ou “Adicionar à tela inicial”.');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.hidden=true};window.addEventListener('appinstalled',function(){installButton.hidden=true;installPrompt=null});
+ if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('./service-worker.js').catch(function(err){console.warn('Falha ao ativar modo instalável',err)})})}
 })();
 </script></body></html>

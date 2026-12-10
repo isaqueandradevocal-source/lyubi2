@@ -1,0 +1,92 @@
+{
+  "app": "LYUBI 2",
+  "formatVersion": 1,
+  "date": "2026-12-10",
+  "title": "Manhã de quinta-feira — saída às 12h",
+  "tasks": [
+    {
+      "title": "Verificar se há roupas para lavar nos cômodos",
+      "startTime": "09:20",
+      "endTime": "09:30",
+      "durationMinutes": 10
+    },
+    {
+      "title": "Lavar o banheiro",
+      "startTime": "09:30",
+      "endTime": "09:45",
+      "durationMinutes": 15
+    },
+    {
+      "title": "Limpar a despensa por dentro — retirar os alimentos, limpar e guardar",
+      "startTime": "09:45",
+      "endTime": "10:00",
+      "durationMinutes": 15
+    },
+    {
+      "title": "Limpar o armário por fora",
+      "startTime": "10:00",
+      "endTime": "10:08",
+      "durationMinutes": 8
+    },
+    {
+      "title": "Varrer a casa",
+      "startTime": "10:08",
+      "endTime": "10:16",
+      "durationMinutes": 8
+    },
+    {
+      "title": "Verificar se o quintal precisa ser varrido",
+      "startTime": "10:16",
+      "endTime": "10:20",
+      "durationMinutes": 4
+    },
+    {
+      "title": "Passar pano na casa",
+      "startTime": "10:20",
+      "endTime": "10:30",
+      "durationMinutes": 10
+    },
+    {
+      "title": "Preparar o macarrão e o almoço de Theo",
+      "startTime": "10:30",
+      "endTime": "11:00",
+      "durationMinutes": 30
+    },
+    {
+      "title": "Organizar as coisas de Theo — conferir a lista do WhatsApp e separar roupinhas",
+      "startTime": "11:00",
+      "endTime": "11:10",
+      "durationMinutes": 10
+    },
+    {
+      "title": "Tomar seu banho",
+      "startTime": "11:10",
+      "endTime": "11:22",
+      "durationMinutes": 12
+    },
+    {
+      "title": "Almoçar",
+      "startTime": "11:22",
+      "endTime": "11:35",
+      "durationMinutes": 13
+    },
+    {
+      "title": "Dar o almoço de Theo",
+      "startTime": "11:35",
+      "endTime": "11:50",
+      "durationMinutes": 15
+    },
+    {
+      "title": "Dar banho em Theo e trocar sua roupa",
+      "startTime": "11:50",
+      "endTime": "11:57",
+      "durationMinutes": 7
+    },
+    {
+      "title": "Conferir tudo e sair de casa",
+      "startTime": "11:57",
+      "endTime": "12:00",
+      "durationMinutes": 3
+    }
+  ]
+}

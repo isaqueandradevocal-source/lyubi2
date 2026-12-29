@@ -1,4 +1,4 @@
-const CACHE='lyubi2-time-tracker-v8';
+const CACHE='lyubi2-time-tracker-v9';
 const CORE=['/lyubi2/','/lyubi2/index.html','/lyubi2/manifest.json','/lyubi2/icon.svg'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});

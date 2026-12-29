@@ -11,29 +11,29 @@
 <header><div class="logo">LYUBI 2 <span>· meu tempo</span></div><div class="date" id="todayLabel"></div></header>
 <main>
 <section id="tasksScreen" class="screen active">
-<div class="topline"><h1>Tasks</h1><button class="round" id="addBtn" aria-label="Adicionar tarefa">＋</button></div>
+<div class="topline"><h1>Tarefas</h1><button class="round" id="addBtn" aria-label="Adicionar tarefa">＋</button></div>
 <div id="taskGroups"></div>
-<div class="timerbar" id="timerBar"><div><div class="label">MY TIME · AGORA</div><div class="current" id="activeTitle">Escolha uma tarefa</div></div><div class="clock" id="clock">00:00</div><div class="timeractions"><button id="pauseBtn">▶</button><button class="stop" id="stopBtn">■</button></div></div>
-<div class="subtle" style="text-align:center">Toque em uma atividade para iniciar ou retomar o tempo.</div>
+<div class="timerbar" id="timerBar"><div><div class="label">MEU TEMPO · AGORA</div><div class="current" id="activeTitle">Escolha uma tarefa</div></div><div class="clock" id="clock">00:00</div><div class="timeractions"><button id="pauseBtn">▶</button><button class="stop" id="stopBtn">■</button></div></div>
+<div class="subtle" style="text-align:center">Toque em uma tarefa para iniciar ou retomar o tempo.</div>
 </section>
 <section id="calendarScreen" class="screen">
-<div class="topline"><h1>Calendar</h1><span class="subtle" id="calendarMonth"></span></div>
+<div class="topline"><h1>Calendário</h1><span class="subtle" id="calendarMonth"></span></div>
 <div class="panel"><div class="weekhead"><button id="prevWeek">‹</button><strong id="weekRange">Esta semana</strong><button id="nextWeek">›</button></div><div class="days" id="days"></div></div>
 <div class="section"><h2>Onde seu dia foi</h2><span class="subtle" id="selectedDate"></span></div>
 <div class="panel"><div class="stats"><div class="stat"><b id="dayHours">0h 00m</b><span>TEMPO RASTREADO</span></div><div class="stat"><b id="daySessions">0</b><span>SESSÕES</span></div></div><div class="timeline" id="dayTimeline"></div></div>
 </section>
 <section id="reportsScreen" class="screen">
-<div class="topline"><h1>Reports</h1><span class="subtle">Resumo do seu tempo</span></div>
-<div class="panel"><div class="weekhead"><button id="reportPrev">‹</button><strong id="reportRange">Esta semana</strong><button id="reportNext">›</button></div><div class="stats"><div class="stat"><b id="weekTotal">0h 00m</b><span>TEMPO TOTAL</span></div><div class="stat"><b id="weekAverage">0h 00m</b><span>MÉDIA POR DIA</span></div></div><div class="section"><h2>Tempo por dia</h2></div><div id="weekBars"></div><div class="section"><h2>Tags</h2></div><div id="tagBars"></div></div>
+<div class="topline"><h1>Relatórios</h1><span class="subtle">Resumo do seu tempo</span></div>
+<div class="panel"><div class="weekhead"><button id="reportPrev">‹</button><strong id="reportRange">Esta semana</strong><button id="reportNext">›</button></div><div class="stats"><div class="stat"><b id="weekTotal">0h 00m</b><span>TEMPO TOTAL</span></div><div class="stat"><b id="weekAverage">0h 00m</b><span>MÉDIA POR DIA</span></div></div><div class="section"><h2>Tempo por dia</h2></div><div id="weekBars"></div><div class="section"><h2>Por tarefa</h2></div><div id="tagBars"></div></div>
 </section>
 <section id="manageScreen" class="screen">
-<div class="topline"><h1>Manage</h1><button class="round" id="addGroupBtn">＋</button></div>
-<div class="panel"><h2>Grupos e tags</h2><div id="groupList"></div></div>
-<div class="panel"><h2>Dados</h2><p class="subtle">Seus registros ficam salvos neste dispositivo. Exporte uma cópia de segurança quando quiser.</p><div class="formrow"><button class="softbtn" id="exportBtn">Exportar dados</button><button class="softbtn" id="importBtn">Importar cópia</button><input id="backupFile" type="file" accept="application/json" hidden></div></div>
+<div class="topline"><h1>Gerenciar</h1></div>
+<div class="panel"><button class="manageAction" id="openArchive">Arquivador <span id="archiveCount">0 itens ›</span></button><button class="manageAction" id="openTrash">Lixeira <span id="trashCount">0 itens ›</span></button><div id="manageList"></div></div>
+<div class="panel"><h2>Exportar</h2><p class="subtle">Salve uma cópia dos seus dados.</p><button class="softbtn" id="exportBtn">Exportar dados</button></div>
 </section>
 </main>
-<nav class="nav"><button class="active" data-screen="tasksScreen"><span class="ico">▦</span>Tasks</button><button data-screen="calendarScreen"><span class="ico">▤</span>Calendar</button><button data-screen="reportsScreen"><span class="ico">▥</span>Reports</button><button data-screen="manageScreen"><span class="ico">◉</span>Manage</button></nav>
-<div class="modalback" id="modalBack"><div class="modal"><h2 id="modalTitle">Nova tarefa</h2><label>Nome da tarefa</label><input class="field" id="taskName" placeholder="Ex.: Leitura"><label>Grupo / tag</label><select class="field" id="taskGroup"></select><label>Meta de tempo (minutos, opcional)</label><input class="field" id="taskMinutes" type="number" min="0" placeholder="30"><div class="modalfoot"><button class="softbtn" id="cancelModal">Cancelar</button><button class="primary" id="saveTask">Salvar</button></div></div></div>
+<nav class="nav"><button class="active" data-screen="tasksScreen"><span class="ico">▦</span>Tarefas</button><button data-screen="calendarScreen"><span class="ico">▤</span>Calendário</button><button data-screen="reportsScreen"><span class="ico">▥</span>Relatórios</button><button data-screen="manageScreen"><span class="ico">◉</span>Gerenciar</button></nav>
+<div class="modalback" id="modalBack"><div class="modal"><h2 id="modalTitle">Nova tarefa</h2><label>Nome da tarefa</label><input class="field" id="taskName" placeholder="Ex.: Leitura"><label>Data</label><input class="field" id="taskDate" type="date"><label>Cor da tarefa</label><div class="colors" id="colorChoices"></div><div class="modalfoot"><button class="softbtn" id="cancelModal">Cancelar</button><button class="primary" id="saveTask">Salvar</button></div></div></div>
 <script>
 (function(){
 const KEY='lyubi2-execution-v1', $=id=>document.getElementById(id);
